@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dioguardi Consultation Group (DCG) is an independent IT advisory serving small businesses since 2000. Vendor-neutral advice, fair pricing, from setup through recovery.">
+<title>DCG · Independent IT Advisory for Small Business Since 2000</title>
+<link rel="icon" type="image/png" href="assets/img/dcg-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette derived from the DCG seal: marine blue core, steel mid, sky highlight, silver ring */
+  --marine:#004070;
+  --marine-deep:#06263f;
+  --azure:#2060A0;
+  --sky:#5080B0;
+  --sky-soft:#80A0C0;
+  --silver:#909090;
+  --platinum:#E0E0E0;
+  --void:#06101B;      /* near-black for high-tech bands */
+  --ink:#0A1622;
+  --slate:#4A5A6A;
+  --paper:#F5F7FA;
+  --paper-2:#EDF1F6;
+  --white:#ffffff;
+  --line:rgba(10,22,34,.12);
+  --line-light:rgba(255,255,255,.14);
+  --elev:0 24px 60px -30px rgba(0,64,112,.5);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Public Sans",system-ui,sans-serif;
+  --maxw:1200px;
+  --gutter:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--azure);color:#fff}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.serif{font-family:var(--serif)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em;color:var(--marine-deep)}
+h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+h3{font-size:1.3rem;letter-spacing:-.01em}
+p{color:var(--slate)}
+
+/* Eyebrow: small caps index, not a decorative dash */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--azure)}
+.eyebrow .idx{font-variant-numeric:tabular-nums;color:var(--silver);font-weight:600}
+
+.section{padding:clamp(64px,9vw,120px) 0}
+.lead-in{max-width:56ch}
+.lead-in p{margin-top:18px;font-size:1.08rem;line-height:1.65}
+
+/* Buttons: cut-corner, not pill. Underline-slide micro-interaction. */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:600;font-size:.95rem;padding:16px 26px;min-height:52px;border:1.5px solid var(--marine);background:var(--marine);color:#fff;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn:hover{background:var(--azure);border-color:var(--azure)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn svg{width:18px;height:18px;transition:transform .3s ease}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn.ghost{background:transparent;color:var(--marine);border-color:var(--line)}
+.btn.ghost:hover{background:var(--marine);color:#fff;border-color:var(--marine)}
+.btn.on-dark{border-color:var(--sky);background:transparent;color:#fff}
+.btn.on-dark:hover{background:#fff;color:var(--marine);border-color:#fff}
+.btn.solid-light{background:#fff;color:var(--marine);border-color:#fff}
+.btn.solid-light:hover{background:var(--platinum);border-color:var(--platinum)}
+
+/* Text link with animated underline */
+.tlink{position:relative;font-weight:600;color:var(--azure);display:inline-flex;align-items:center;gap:8px}
+.tlink::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.tlink:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* Scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--azure),var(--sky));z-index:120;transition:width .1s linear}
+
+/* Custom cursor (desktop fine-pointer only). Kept as a thin outline that never
+   fills, so it never obscures heading text when the pointer rests over copy. */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;mix-blend-mode:difference;will-change:transform}
+.cursor{width:34px;height:34px;border:1.5px solid rgba(255,255,255,.9);background:transparent;transition:width .25s,height .25s,opacity .25s}
+.cursor-dot{width:6px;height:6px;background:#fff}
+.cursor.grow{width:52px;height:52px;background:transparent;border-color:rgba(255,255,255,.55)}
+/* Hide both on coarse pointers and where hover is unavailable (touch/most tablets) */
+@media (hover:none),(pointer:coarse){.cursor,.cursor-dot{display:none!important}}
+
+/* Header */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;padding:8px 0}
+.site-header.scrolled{background:rgba(6,38,63,.94);backdrop-filter:blur(8px);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:13px;color:#fff}
+.brand img{width:48px;height:48px}
+.brand .name{font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:.01em;line-height:1}
+.brand .name small{display:block;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.2em;color:var(--sky-soft);text-transform:uppercase;margin-top:4px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:rgba(255,255,255,.82);font-weight:500;font-size:.94rem;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--sky);transition:width .3s ease}
+.nav a:hover{color:#fff}.nav a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:22px}
+.header-phone{color:#fff;font-weight:600;font-size:.94rem;line-height:1.2;white-space:nowrap}
+.header-phone small{display:block;font-size:.6rem;font-weight:600;color:var(--sky-soft);text-transform:uppercase;letter-spacing:.14em}
+.nav{margin:0 auto;padding:0 20px}
+.menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:10px;cursor:pointer}
+.menu-toggle span{width:24px;height:2px;background:#fff;transition:.3s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;overflow:hidden;color:#fff;padding:120px 0 60px;background:#050e19}
+/* Background video */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+/* Two-part scrim: a left-anchored gradient for the copy column, plus a base
+   darkening so the moving footage never fights the text on any screen size. */
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,rgba(5,14,25,.94) 0%,rgba(5,14,25,.7) 42%,rgba(6,30,52,.22) 100%),linear-gradient(180deg,rgba(5,14,25,.55) 0%,rgba(5,14,25,.35) 55%,rgba(5,14,25,.72) 100%)}
+.hero-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:3px 3px}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);align-items:end}
+.hero-copy{max-width:33ch}
+.hero h1{color:#fff;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.02;margin:22px 0 24px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--sky-soft)}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:rgba(255,255,255,.86);line-height:1.6;max-width:38ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-side{border-left:1px solid var(--line-light);padding-left:clamp(20px,3vw,36px)}
+.hero-stat{padding:22px 0;border-bottom:1px solid var(--line-light)}
+.hero-stat:last-child{border-bottom:0}
+.hero-stat .n{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3rem);line-height:1;color:#fff}
+.hero-stat .n span{color:var(--sky-soft)}
+.hero-stat .l{font-size:.9rem;color:rgba(255,255,255,.7);margin-top:6px}
+.hero-scroll{position:absolute;left:var(--gutter);bottom:26px;display:flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hero-scroll .rail{width:1px;height:34px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hero-scroll .rail::after{content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;background:var(--sky);animation:railrun 2s ease-in-out infinite}
+@keyframes railrun{0%{top:-34px}60%,100%{top:34px}}
+
+/* Marquee brand strip (continuous, not a static symmetrical row) */
+.brands{background:var(--void);padding:26px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.marquee{display:flex;gap:0;white-space:nowrap;width:max-content;animation:scrollx 32s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.marquee .item{display:inline-flex;align-items:center;gap:14px;padding:0 42px;color:rgba(255,255,255,.55);font-weight:600;font-size:1.05rem;letter-spacing:.02em}
+.marquee .item::before{content:"";width:5px;height:5px;background:var(--sky);border-radius:50%}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* Approach: asymmetric editorial, index numbers because it IS a sequence */
+.approach{position:relative;background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
+.approach::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(rgba(0,64,112,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.approach .wrap{position:relative;z-index:1}
+.approach-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:56px}
+.approach-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{position:relative;border-bottom:1px solid var(--line)}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--azure),var(--sky));transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:1}
+.step:hover::before,.step.open::before{transform:scaleY(1)}
+.step-toggle{width:100%;position:relative;display:grid;grid-template-columns:88px 1fr auto;gap:clamp(16px,3vw,40px);align-items:start;padding:34px 20px 34px 0;background:none;border:0;text-align:left;cursor:pointer;font-family:inherit;transition:padding-left .45s cubic-bezier(.2,.7,.2,1),background .45s ease}
+.step-toggle:hover,.step.open .step-toggle{padding-left:26px;background:linear-gradient(90deg,rgba(0,64,112,.05),transparent 70%)}
+.step-toggle:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.step .num{position:relative;font-family:var(--serif);font-size:1.5rem;color:var(--marine);line-height:1;width:60px;height:60px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;transition:background .4s ease,color .4s ease,border-color .4s ease}
+.step-toggle:hover .num,.step.open .num{background:var(--marine);color:#fff;border-color:var(--marine)}
+.step .body h3{margin-bottom:8px;transition:color .3s ease}
+.step-toggle:hover .body h3,.step.open .body h3{color:var(--azure)}
+.step .body p{max-width:52ch}
+.step .meta{font-size:.82rem;color:var(--silver);text-align:right;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase;padding-top:6px;display:flex;align-items:center;gap:12px}
+.step-plus{position:relative;width:16px;height:16px;flex:0 0 16px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.step-plus::before,.step-plus::after{content:"";position:absolute;inset:0;margin:auto;background:var(--azure)}
+.step-plus::before{width:16px;height:2px}.step-plus::after{width:2px;height:16px;transition:transform .35s ease}
+.step.open .step-plus{transform:rotate(180deg)}
+.step.open .step-plus::after{transform:scaleY(0)}
+.step-detail{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.step-detail-inner{padding:0 20px 36px calc(88px + clamp(16px,3vw,40px));max-width:70ch}
+.step-detail p{margin-bottom:18px}
+.step-phases{list-style:none;display:grid;gap:14px}
+.step-phases li{position:relative;padding-left:0;color:var(--slate);font-size:.96rem}
+.step-phases .ph{display:inline-block;min-width:104px;font-weight:700;color:var(--marine);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
+
+/* Services: bento-ish asymmetric grid, SVG icons */
+/* Even 3-column grid: six cards land as a clean 3 + 3, no orphaned last card */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{position:relative;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--line);padding:34px 30px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease}
+.svc::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--marine),var(--azure),var(--sky));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.svc:hover{transform:translateY(-8px);box-shadow:var(--elev);border-color:transparent}
+.svc:hover::after{transform:scaleX(1)}
+.svc .ic{width:56px;height:56px;color:var(--azure);margin-bottom:22px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(32,96,160,.1),rgba(80,128,176,.04));border:1px solid rgba(32,96,160,.14);border-radius:14px;transition:background .4s ease,color .4s ease,transform .4s ease}
+.svc .ic svg{width:28px;height:28px}
+.svc:hover .ic{background:var(--marine);color:#fff;transform:rotate(-6deg)}
+.svc h3{margin-bottom:10px}
+.svc p{font-size:.96rem}
+.svc .no{position:absolute;top:24px;right:26px;font-family:var(--serif);font-size:1.1rem;color:var(--platinum);font-variant-numeric:tabular-nums;transition:color .4s ease}
+.svc:hover .no{color:var(--sky)}
+
+/* About / manifesto: code-built seal motif, no photo/video */
+.about{background:radial-gradient(140% 100% at 15% 0%,#0a2f52 0%,#071c30 45%,#050e19 100%);color:#fff;position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;inset:0;opacity:.4;pointer-events:none;background-image:linear-gradient(rgba(128,160,192,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(128,160,192,.06) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(80% 80% at 20% 30%,#000,transparent)}
+.about h2,.about h3{color:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center;position:relative;z-index:1}
+.about-media{position:relative;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line-light);background:radial-gradient(120% 120% at 50% 35%,#0e3f6b,#061a2c);display:grid;place-items:center}
+.seal-motif{position:relative;width:74%;aspect-ratio:1;display:grid;place-items:center}
+.seal-motif .ring{position:absolute;inset:0;border:1px solid rgba(128,160,192,.35);border-radius:50%;animation:sealspin 26s linear infinite}
+.seal-motif .ring:nth-child(2){inset:12%;border-color:rgba(128,160,192,.22);border-style:dashed;animation-duration:20s;animation-direction:reverse}
+.seal-motif .ring:nth-child(3){inset:26%;border-color:rgba(128,160,192,.3);animation-duration:32s}
+.seal-motif .ring::before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--sky);border-radius:50%;box-shadow:0 0 12px 2px rgba(80,128,176,.7)}
+.seal-motif .mono{position:relative;z-index:1;font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:.02em;color:#fff;text-shadow:0 2px 30px rgba(80,128,176,.5)}
+@keyframes sealspin{to{transform:rotate(360deg)}}
+.about-media .tag{position:absolute;left:0;bottom:0;background:var(--marine);color:#fff;padding:18px 24px;z-index:2}
+.about-media .tag .y{font-family:var(--serif);font-size:2.4rem;line-height:1}
+.about-media .tag .t{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky-soft)}
+.about-copy p{color:rgba(255,255,255,.78);font-size:1.05rem;margin-top:18px}
+.about-quote{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;color:#fff;margin:0 0 8px;font-style:italic}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;border-top:1px solid var(--line-light);padding-top:32px}
+.stat .n{font-family:var(--serif);font-size:clamp(2rem,4vw,2.8rem);line-height:1;color:#fff}
+.stat .n span{color:var(--sky-soft)}
+.stat p{font-size:.86rem;color:rgba(255,255,255,.65);margin-top:8px}
+
+/* By the numbers: dark data band, animated count-ups */
+.metrics{position:relative;background:var(--void);color:#fff;overflow:hidden}
+.metrics::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(128,160,192,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(128,160,192,.07) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(90% 80% at 50% 0%,#000,transparent 75%)}
+.metrics .wrap{position:relative;z-index:1}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-light);border:1px solid var(--line-light)}
+.metric{position:relative;background:var(--void);padding:40px 34px;transition:background .45s ease}
+.metric:hover{background:#0a1c2e}
+.metric::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--azure),var(--sky));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.metric:hover::after{transform:scaleX(1)}
+.m-num{font-family:var(--serif);font-size:clamp(2.8rem,6vw,4rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums;margin-bottom:16px}
+.m-num span{background:linear-gradient(120deg,#fff,var(--sky-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.metric h3{color:#fff;font-size:1.15rem;margin-bottom:10px}
+.metric p{color:rgba(255,255,255,.66);font-size:.95rem}
+
+/* Reasons: offset two-column, not a 4-up grid */
+.reasons{position:relative;background:linear-gradient(180deg,var(--paper-2),#e4ebf3)}
+.reasons::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(60% 50% at 85% 10%,rgba(32,96,160,.1),transparent 60%),radial-gradient(50% 40% at 5% 90%,rgba(80,128,176,.1),transparent 60%)}
+.reasons .wrap{position:relative;z-index:1}
+.reasons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,28px)}
+.reason{position:relative;display:flex;gap:20px;background:#fff;border:1px solid var(--line);padding:32px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease}
+.reason::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--marine),var(--sky));transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.reasons-grid .reason:nth-child(even){transform:translateY(28px)}
+.reason:hover{border-color:transparent;box-shadow:var(--elev);transform:translateY(-6px)}
+.reasons-grid .reason:nth-child(even):hover{transform:translateY(22px)}
+.reason:hover::before{transform:scaleY(1)}
+.reason .ic{flex:0 0 52px;width:52px;height:52px;color:var(--marine);display:grid;place-items:center;background:linear-gradient(150deg,rgba(0,64,112,.09),rgba(80,128,176,.03));border-radius:12px;transition:background .4s ease,color .4s ease}
+.reason .ic svg{width:26px;height:26px}
+.reason:hover .ic{background:var(--marine);color:#fff}
+.reason h3{font-size:1.15rem;margin-bottom:8px}
+.reason p{font-size:.95rem}
+
+/* How we compare: interactive toggle table */
+.compare{position:relative;background:linear-gradient(180deg,#fff,var(--paper))}
+.compare-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:44px}
+.compare-toggle{position:relative;display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:0;padding:5px;gap:0}
+.ct-btn{position:relative;z-index:1;border:0;background:none;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:.9rem;padding:11px 20px;color:var(--slate);transition:color .35s ease;white-space:nowrap}
+.ct-btn.active{color:#fff}
+.ct-thumb{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--marine);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.ct-thumb.to-msp{transform:translateX(100%)}
+.compare-table{border:1px solid var(--line);background:#fff}
+.ct-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid var(--line);transition:background .35s ease}
+.ct-row:last-child{border-bottom:0}
+.ct-row:not(.ct-labels):hover{background:rgba(0,64,112,.03)}
+.ct-labels{background:var(--marine-deep)}
+.ct-labels .ct-cell{color:#fff;font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding-top:18px;padding-bottom:18px}
+.ct-labels .ct-feature{background:var(--marine-deep)}
+.ct-cell{padding:22px 24px;font-size:.96rem;color:var(--slate);display:flex;align-items:flex-start;gap:12px}
+.ct-feature{font-family:var(--serif);font-weight:600;color:var(--marine-deep);font-size:1.02rem}
+.ct-dcg{border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(0,64,112,.04),transparent)}
+.ct-msp{border-left:1px solid var(--line)}
+.ct-mark{flex:0 0 22px;width:22px;height:22px;border-radius:50%;position:relative;margin-top:1px}
+.ct-mark.yes{background:rgba(0,64,112,.12)}
+.ct-mark.yes::after{content:"";position:absolute;left:7px;top:4px;width:6px;height:11px;border:solid var(--marine);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ct-mark.no{background:rgba(144,144,144,.16)}
+.ct-mark.no::before,.ct-mark.no::after{content:"";position:absolute;top:10px;left:5px;width:12px;height:2px;background:var(--silver)}
+.ct-mark.no::before{transform:rotate(45deg)}.ct-mark.no::after{transform:rotate(-45deg)}
+
+/* Testimonials: draggable horizontal carousel */
+.testimonials{position:relative;background:radial-gradient(130% 100% at 80% 0%,#0a2f52 0%,#071c30 48%,#050e19 100%);color:#fff;overflow:hidden}
+.testimonials::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(rgba(128,160,192,.08) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(80% 70% at 70% 10%,#000,transparent)}
+.testimonials .wrap{position:relative;z-index:1}
+.tst-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:44px}
+.tst-nav{display:flex;gap:12px}
+.tst-arrow{width:52px;height:52px;border:1px solid var(--line-light);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .35s ease,border-color .35s ease,transform .35s ease}
+.tst-arrow svg{width:20px;height:20px}
+.tst-arrow:hover{background:var(--marine);border-color:var(--marine);transform:translateY(-2px)}
+.tst-arrow:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.tst-arrow:disabled{opacity:.35;cursor:default;transform:none}
+.tst-track-wrap{position:relative;z-index:1}
+.tst-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px var(--gutter) 30px;cursor:grab;scrollbar-width:none;-ms-overflow-style:none}
+@media (min-width:1240px){.tst-track{padding-left:max(var(--gutter),calc((100vw - var(--maxw))/2));padding-right:max(var(--gutter),calc((100vw - var(--maxw))/2))}}
+.tst-track::-webkit-scrollbar{display:none}
+.tst-track.dragging{cursor:grabbing;scroll-behavior:auto}
+.tst-card{scroll-snap-align:start;flex:0 0 min(440px,82vw);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line-light);padding:38px 34px 30px;display:flex;flex-direction:column;gap:20px;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s ease,background .45s ease}
+.tst-card:hover{transform:translateY(-6px);border-color:rgba(128,160,192,.4);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.tst-quote-mark{font-family:var(--serif);font-size:3.4rem;line-height:.6;color:var(--sky);height:26px}
+.tst-card blockquote{font-family:var(--serif);font-size:1.18rem;line-height:1.45;color:#fff;font-style:italic}
+.tst-card figcaption{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line-light)}
+.tst-avatar{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--marine),var(--azure));color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em}
+.tst-meta{display:flex;flex-direction:column}
+.tst-name{font-weight:700;color:#fff;font-size:.98rem}
+.tst-role{font-size:.85rem;color:var(--sky-soft)}
+.tst-dots{display:flex;gap:10px;justify-content:center;margin-top:30px}
+.tst-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);border:0;padding:0;cursor:pointer;transition:background .3s ease,transform .3s ease}
+.tst-dot.active{background:var(--sky);transform:scale(1.3)}
+
+/* Team / leadership: coded photo placeholders, hover reveal */
+.team{position:relative;background:linear-gradient(180deg,var(--paper),#fff)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,28px)}
+.team-card{position:relative;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease}
+.team-card:hover{transform:translateY(-8px);box-shadow:var(--elev);border-color:transparent}
+.team-photo{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,#0e3f6b,#061a2c);overflow:hidden}
+.team-photo::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(128,160,192,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(128,160,192,.14) 1px,transparent 1px);background-size:22px 22px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.team-card:hover .team-photo::before{transform:scale(1.15) rotate(2deg)}
+.team-mono{position:relative;z-index:1;font-family:var(--serif);font-weight:600;font-size:2.6rem;color:#fff;letter-spacing:.03em;text-shadow:0 2px 24px rgba(80,128,176,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.team-card:hover .team-mono{transform:scale(1.08)}
+.team-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--marine),var(--azure),var(--sky));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.team-card:hover .team-photo::after{transform:scaleX(1)}
+.team-info{padding:28px 28px 32px}
+.team-info h3{font-size:1.3rem;margin-bottom:4px}
+.team-role{display:block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--azure);margin-bottom:16px}
+.team-info p{font-size:.95rem;max-height:0;opacity:0;overflow:hidden;transform:translateY(6px);transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s ease,transform .5s ease}
+.team-card:hover .team-info p,.team-card:focus-within .team-info p{max-height:220px;opacity:1;transform:none}
+
+/* FAQ accordion */
+.faq{position:relative;background:linear-gradient(180deg,#fff,var(--paper))}
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(30px,5vw,64px);align-items:start}
+.faq-item{border-bottom:1px solid var(--line);padding:0 16px;margin:0 -16px;transition:background .35s ease}
+.faq-item:hover{background:rgba(0,64,112,.03)}
+.faq-item.open{background:rgba(0,64,112,.04)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:1.15rem;color:var(--marine-deep);font-weight:600;transition:color .3s ease}
+.faq-item:hover .faq-q,.faq-item.open .faq-q{color:var(--azure)}
+.faq-q:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.faq-q .pm{flex:0 0 22px;width:22px;height:22px;position:relative;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .pm{transform:rotate(180deg)}
+.faq-q .pm::before,.faq-q .pm::after{content:"";position:absolute;inset:0;margin:auto;background:var(--azure)}
+.faq-q .pm::before{width:22px;height:2px}.faq-q .pm::after{width:2px;height:22px;transition:transform .35s ease}
+.faq-item.open .pm::after{transform:scaleY(0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.faq-a p{padding:0 0 26px;max-width:60ch;font-size:.98rem}
+
+/* CTA band: animated code gradient, no flat fill */
+.cta{background:var(--marine-deep);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.cta-aurora{position:absolute;inset:-30%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,#06263f,#0a4a7e,#2060A0,#5080B0,#0a4a7e,#06263f);filter:blur(70px);opacity:.55;animation:auroraspin 24s linear infinite}
+.cta-grid-lines{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:linear-gradient(rgba(128,160,192,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(128,160,192,.14) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.cta .wrap{position:relative;z-index:1}
+.cta h2{color:#fff;max-width:20ch;margin:16px auto 0;font-size:clamp(2.2rem,5vw,3.6rem)}
+.cta p{color:rgba(255,255,255,.85);max-width:52ch;margin:18px auto 36px;font-size:1.08rem}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+@keyframes auroraspin{to{transform:rotate(360deg)}}
+
+/* Footer */
+.footer{background:var(--void);color:rgba(255,255,255,.7);padding:76px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:52px}
+.footer .brand{margin-bottom:20px}
+.footer p{font-size:.92rem;line-height:1.7}
+.footer h4{font-family:var(--sans);color:#fff;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;font-weight:700}
+.footer ul{list-style:none;display:grid;gap:12px}
+.footer ul a{font-size:.92rem;transition:color .25s}
+.footer ul a:hover{color:var(--sky)}
+.footer address{font-style:normal;font-size:.92rem;line-height:1.7}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.84rem;color:rgba(255,255,255,.5)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-side{border-left:0;border-top:1px solid var(--line-light);padding-left:0;padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .hero-stat{border-bottom:0;padding:0}
+  .about-grid,.faq-grid{grid-template-columns:1fr}
+  .about-media{aspect-ratio:16/10;max-height:420px}
+  /* Tablet: even two-column grid, six cards land as 2 + 2 + 2 */
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+/* Header collapses to a hamburger before the 7-item nav + phone + button can
+   crowd each other. The full desktop header needs ~1200px to breathe. */
+@media (max-width:1200px){
+  .nav{position:fixed;inset:76px 0 auto 0;margin:0;flex-direction:column;align-items:stretch;gap:0;background:var(--marine-deep);padding:8px var(--gutter) 20px;transform:translateY(-120%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+  .nav.open{transform:none}
+  .nav a{padding:16px 0;border-bottom:1px solid var(--line-light);font-size:1.05rem}
+  .nav a::after{display:none}
+  .menu-toggle{display:flex}
+}
+/* Below the phone label + button also stop fitting next to the logo. */
+@media (max-width:520px){
+  .header-phone{display:none}
+  .header-cta > .btn{display:none}
+}
+@media (max-width:720px){
+  /* Hero: more breathing room, hide the corner scroll indicator so it can't
+     collide with the copy on short viewports */
+  .hero{padding:104px 0 56px;min-height:auto}
+  .hero-copy{max-width:none}
+  .hero h1{margin:16px 0 18px;font-size:clamp(2.1rem,9vw,2.8rem)}
+  .hero .lead{max-width:none}
+  /* Stack hero actions full-width so nothing overflows the viewport */
+  .hero-actions{margin-top:26px;flex-direction:column;align-items:stretch;gap:12px}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .hero-scroll{display:none}
+  .approach-head,.compare-head,.tst-head{grid-template-columns:1fr}
+  .step-toggle{grid-template-columns:44px 1fr;gap:14px;padding-right:8px;align-items:center}
+  .step .num{width:44px;height:44px;font-size:1.1rem}
+  .step .meta{grid-column:1 / -1;text-align:left;justify-content:flex-end;padding-top:0;margin-top:6px}
+  .step-detail-inner{padding:0 8px 30px 0}
+  .step-phases .ph{display:block;min-width:0;margin-bottom:2px}
+  /* Services: one clean full-width column, even gaps, no orphaned card */
+  .svc-grid{grid-template-columns:1fr;gap:16px}
+  .svc{grid-column:auto;width:100%;padding:28px 24px}
+  .reasons-grid{grid-template-columns:1fr}
+  .reasons-grid .reason:nth-child(even){transform:none}
+  .reasons-grid .reason:nth-child(even):hover{transform:translateY(-6px)}
+  .hero-side{grid-template-columns:1fr;gap:0}
+  .hero-stat{padding:16px 0;border-bottom:1px solid var(--line-light)}
+  .stats-row{grid-template-columns:1fr;gap:18px}
+  .footer-grid{grid-template-columns:1fr}
+  /* Metrics: single column */
+  .metric-grid{grid-template-columns:1fr}
+  /* Compare: toggle actually switches the visible column so the table fits */
+  .compare-toggle{width:100%;margin-top:24px}
+  .ct-btn{flex:1;text-align:center}
+  .ct-row{grid-template-columns:1fr}
+  .ct-labels{display:none}
+  .ct-feature{background:var(--paper-2);font-size:.95rem;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .ct-dcg,.ct-msp{border-left:0;padding:18px 20px}
+  .ct-dcg::before,.ct-msp::before{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--azure);display:block;width:100%;margin-bottom:2px}
+  .compare-table[data-active="dcg"] .ct-msp{display:none}
+  .compare-table[data-active="msp"] .ct-dcg{display:none}
+  /* Testimonials */
+  .tst-card{flex-basis:84vw;padding:30px 26px 26px}
+  .tst-nav{margin-top:22px}
+  /* Team: single column, bios always visible (no hover on touch) */
+  .team-grid{grid-template-columns:1fr}
+  .team-info p{max-height:none;opacity:1;transform:none;overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .cursor,.cursor-dot,.scroll-progress{display:none}
+  .marquee{animation:none;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-balance"><path d="M12 3v18M6 21h12M12 6l-7 2 3.5 6a3.5 3.5 0 0 1-7 0M12 6l7 2-3.5 6a3.5 3.5 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-tag"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></g>
+    <g id="i-shield"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-globe"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.75"/></g>
+    <g id="i-lock"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.75"/></g>
+    <g id="i-cloud"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17 18H7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></g>
+    <g id="i-mail"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-phone"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L21 12l2 5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" transform="translate(-1)"/></g>
+    <g id="i-chat"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></g>
+    <g id="i-arrow"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-updiag"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" data-cursor="grow" aria-label="Dioguardi Consultation Group home">
+      <img src="assets/img/dcg-logo.png" alt="DCG seal">
+      <span class="name">Dioguardi<small>Consultation Group</small></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Primary">
+      <a href="#approach">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#clients">Clients</a>
+      <a href="#team">Team</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:+15165551234" class="header-phone"><small>Speak with us</small>(516) 555-1234</a>
+      <a href="#contact" class="btn" data-magnetic data-cursor="grow">Book a consultation <svg><use href="#i-updiag"/></svg></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline poster="assets/img/dcg-logo.png">
+    <source src="assets/video/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="idx">Est. 2000</span> Independent IT advisory</span>
+        <h1>The IT partner that answers <em>to you,</em> not a vendor.</h1>
+        <p class="lead">We are independent by design. No products to push, no quotas to hit. Just the setup that actually fits your business, run by the people who built it.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn solid-light" data-magnetic data-cursor="grow">Book a consultation <svg><use href="#i-updiag"/></svg></a>
+          <a href="#services" class="btn on-dark" data-cursor="grow">What we handle</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-stat"><div class="n" data-count="25">0<span>+</span></div><div class="l">Years advising small business</div></div>
+        <div class="hero-stat"><div class="n" data-count="100">0<span>%</span></div><div class="l">Independent, no vendor ties</div></div>
+        <div class="hero-stat"><div class="n">1</div><div class="l">Number you call for all of it</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span class="rail"></span>Scroll</div>
+</section>
+
+<!-- Brand marquee -->
+<div class="brands" aria-label="Platforms we work across">
+  <div class="marquee" id="marquee">
+    <span class="item">Microsoft 365</span><span class="item">Google Workspace</span><span class="item">Microsoft Exchange</span><span class="item">VoIP Telephony</span><span class="item">Cloud Infrastructure</span><span class="item">Managed Backup</span>
+    <span class="item">Microsoft 365</span><span class="item">Google Workspace</span><span class="item">Microsoft Exchange</span><span class="item">VoIP Telephony</span><span class="item">Cloud Infrastructure</span><span class="item">Managed Backup</span>
+  </div>
+</div>
+
+<!-- Approach (real sequence, numbered) -->
+<section class="section approach" id="approach">
+  <div class="wrap">
+    <div class="approach-head">
+      <div class="lead-in reveal">
+        <span class="eyebrow"><span class="idx">01</span> How we work</span>
+        <h2 style="margin-top:16px">Advice first. Everything else follows.</h2>
+      </div>
+      <p class="reveal" data-d="1" style="max-width:34ch">Twenty-five years has taught us that most IT problems start as bad advice. So we lead with the conversation, not the invoice.</p>
+    </div>
+    <div class="approach-list">
+      <div class="step reveal">
+        <button class="step-toggle" aria-expanded="false">
+          <div class="num">01</div>
+          <div class="body"><h3>We listen before we recommend</h3><p>A short, honest conversation about how you actually work and where things break down. No sales script.</p></div>
+          <div class="meta">Discovery <span class="step-plus"></span></div>
+        </button>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Most firms open with a product. We open with questions. Before anything gets quoted, we want to understand what your day looks like, what already works, and what quietly costs you time.</p>
+          <ul class="step-phases">
+            <li><span class="ph">First week</span> A working session to walk your setup, list what breaks, and rank it by what actually hurts the business.</li>
+            <li><span class="ph">First month</span> A short written summary of what we found, in plain language, so you can make a decision without a translator.</li>
+            <li><span class="ph">Ongoing</span> We revisit the picture as your business changes, so the plan never goes stale.</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="step reveal">
+        <button class="step-toggle" aria-expanded="false">
+          <div class="num">02</div>
+          <div class="body"><h3>We map the real problem</h3><p>You get a plain read on what to fix first, what can wait, and what it will cost, before any work begins.</p></div>
+          <div class="meta">Assessment <span class="step-plus"></span></div>
+        </button>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>The goal here is no surprises. You see the scope, the sequence, and the number before we touch a thing, and you decide what moves forward.</p>
+          <ul class="step-phases">
+            <li><span class="ph">First week</span> A prioritized fix list with a clear cost against each item, not a lump-sum estimate.</li>
+            <li><span class="ph">First month</span> Agreement on what we tackle now and what waits, so spending tracks the business, not the invoice.</li>
+            <li><span class="ph">Ongoing</span> Quarterly check-ins to catch small issues before they grow into emergencies.</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="step reveal">
+        <button class="step-toggle" aria-expanded="false">
+          <div class="num">03</div>
+          <div class="body"><h3>We build it the right way once</h3><p>Installation, migration, and setup done properly, so you are not paying twice to redo it later.</p></div>
+          <div class="meta">Implementation <span class="step-plus"></span></div>
+        </button>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>Rushed installs are why so many small businesses call someone new every two years. We do it once, document it, and leave you with a setup you can actually understand.</p>
+          <ul class="step-phases">
+            <li><span class="ph">First week</span> The critical piece gets stood up first, tested against real use, not just a checklist.</li>
+            <li><span class="ph">First month</span> Migrations and rollouts scheduled around your hours, so nothing important goes down mid-day.</li>
+            <li><span class="ph">Ongoing</span> Plain documentation of what was built and why, handed to you, not held hostage.</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="step reveal">
+        <button class="step-toggle" aria-expanded="false">
+          <div class="num">04</div>
+          <div class="body"><h3>We stay on the line</h3><p>Day-to-day support and disaster recovery from the same people, so nothing gets lost in a handoff.</p></div>
+          <div class="meta">Ongoing <span class="step-plus"></span></div>
+        </button>
+        <div class="step-detail"><div class="step-detail-inner">
+          <p>The relationship does not end at go-live. The person who built your setup is the person who answers when it needs attention, so there is never a cold handoff during a crisis.</p>
+          <ul class="step-phases">
+            <li><span class="ph">First week</span> A direct line to reach us, with no phone tree and no ticket queue between you and a fix.</li>
+            <li><span class="ph">First month</span> Backups and recovery tested for real, so you know they work before you ever need them.</li>
+            <li><span class="ph">Ongoing</span> Steady monitoring and a standing invitation to call about anything, big or small.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services (asymmetric, SVG icons, numbered) -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="lead-in reveal" style="margin-bottom:52px">
+      <span class="eyebrow"><span class="idx">02</span> What we handle</span>
+      <h2 style="margin-top:16px">The full stack a small business runs on</h2>
+      <p style="margin-top:16px">Pick the thing slowing you down. We take it from there, and we own it end to end.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal" data-cursor="grow"><span class="no">01</span><div class="ic"><svg><use href="#i-globe"/></svg></div><h3>Website &amp; email hosting</h3><p>Reliable hosting for your site and mail so customers and colleagues can always reach you, with none of the downtime you have learned to expect.</p></article>
+      <article class="svc reveal" data-d="1" data-cursor="grow"><span class="no">02</span><div class="ic"><svg><use href="#i-lock"/></svg></div><h3>Data protection &amp; recovery</h3><p>Layered backups and a tested recovery plan, so a ransomware note or a dead drive is an inconvenience, not the end of your business.</p></article>
+      <article class="svc reveal" data-cursor="grow"><span class="no">03</span><div class="ic"><svg><use href="#i-cloud"/></svg></div><h3>Managed &amp; cloud</h3><p>Cloud infrastructure and managed services sized to what you need now, with room to grow, minus the guesswork.</p></article>
+      <article class="svc reveal" data-d="1" data-cursor="grow"><span class="no">04</span><div class="ic"><svg><use href="#i-mail"/></svg></div><h3>Email solutions</h3><p>Exchange, Google Workspace, and Microsoft 365 set up, migrated, and kept quietly running in the background.</p></article>
+      <article class="svc reveal" data-d="2" data-cursor="grow"><span class="no">05</span><div class="ic"><svg><use href="#i-phone"/></svg></div><h3>VoIP phone systems</h3><p>Business phone service that follows your team to the office, the job site, or the kitchen table without missing a call.</p></article>
+      <article class="svc reveal" data-d="3" data-cursor="grow"><span class="no">06</span><div class="ic"><svg><use href="#i-chat"/></svg></div><h3>Support &amp; troubleshooting</h3><p>When something breaks you reach a person who knows your setup and fixes it, not a queue and a ticket number.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- About / manifesto (parallax video) -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="seal-motif" aria-hidden="true">
+          <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+          <span class="mono">DCG</span>
+        </div>
+        <div class="tag"><div class="y">2000</div><div class="t">Established, still here</div></div>
+      </div>
+      <div class="about-copy reveal" data-d="1">
+        <span class="eyebrow" style="color:var(--sky-soft)"><span class="idx" style="color:var(--sky)">03</span> Who we are</span>
+        <!-- idx sequence: 01 approach, 02 services, 03 about, 04 numbers, 05 why, 06 compare, 07 clients, 08 team, 09 faq, 10 contact -->
+        <p class="about-quote" style="margin-top:20px">"Independence is not a marketing line for us. It is the reason clients stay for two decades."</p>
+        <p>Dioguardi Consultation Group opened in 2000 on a simple bet: local businesses deserve expert technology help without being sold to. We take no vendor commissions and carry no product quotas, so the recommendation you get is the one that serves you.</p>
+        <p>That is also why our clients tend to stay. When the person who set up your systems is the same person who picks up when they break, trust compounds year over year.</p>
+        <div class="stats-row">
+          <div class="stat"><div class="n" data-count="25">0<span>+</span></div><p>Years in continuous practice</p></div>
+          <div class="stat"><div class="n" data-count="100">0<span>%</span></div><p>Vendor-neutral, always</p></div>
+          <div class="stat"><div class="n">NY</div><p>Rooted in Syosset, Long Island</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- By the Numbers (animated count-ups) -->
+<section class="section metrics" id="results">
+  <div class="wrap">
+    <div class="lead-in reveal" style="margin-bottom:52px">
+      <span class="eyebrow" style="color:var(--sky-soft)"><span class="idx" style="color:var(--sky)">04</span> By the numbers</span>
+      <h2 style="margin-top:16px;color:#fff">What two decades of showing up looks like</h2>
+      <p style="margin-top:16px;color:rgba(255,255,255,.72)">The figures below are representative placeholders for review. Swap in your live numbers and the section reads the same.</p>
+    </div>
+    <div class="metric-grid">
+      <div class="metric reveal"><div class="m-num"><span data-count="25" data-suffix="+">0</span></div><h3>Years in practice</h3><p>Independent and operating since 2000, through every shift the industry has thrown at small business.</p></div>
+      <div class="metric reveal" data-d="1"><div class="m-num"><span data-count="480" data-suffix="+">0</span></div><h3>Businesses served</h3><p>Local shops, offices, and practices across Long Island and the tri-state area that run on systems we built.</p></div>
+      <div class="metric reveal" data-d="2"><div class="m-num"><span data-count="96" data-suffix="%">0</span></div><h3>Client retention</h3><p>Most clients who start with us stay with us. The relationship is the product, not a one-time install.</p></div>
+      <div class="metric reveal"><div class="m-num"><span data-count="1" data-prefix="&lt; " data-suffix=" hr">0</span></div><h3>Average response</h3><p>When something breaks, you hear back fast, from someone who already knows your setup.</p></div>
+      <div class="metric reveal" data-d="1"><div class="m-num"><span data-count="99.9" data-decimals="1" data-suffix="%">0</span></div><h3>Uptime we design for</h3><p>Backups, monitoring, and recovery planned so the lights stay on and the doors stay open.</p></div>
+      <div class="metric reveal" data-d="2"><div class="m-num"><span data-count="0" data-prefix="$" data-suffix="">0</span></div><h3>Vendor commissions taken</h3><p>Zero, by design. Nothing we recommend is tied to a kickback, so the advice is only ever about you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Reasons (offset grid, not 4-up) -->
+<section class="section reasons">
+  <div class="wrap">
+    <div class="lead-in reveal" style="margin-bottom:48px">
+      <span class="eyebrow"><span class="idx">05</span> Why DCG</span>
+      <h2 style="margin-top:16px">An advisor, not a reseller</h2>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason reveal" data-cursor="grow"><div class="ic"><svg><use href="#i-balance"/></svg></div><div><h3>Unbiased by design</h3><p>Because we sell no products, our only incentive is to recommend what genuinely fits. You get the honest answer, even when it means doing less.</p></div></div>
+      <div class="reason reveal" data-d="1" data-cursor="grow"><div class="ic"><svg><use href="#i-tag"/></svg></div><div><h3>Priced to make sense</h3><p>Competitive rates with no padding. You see the cost before we start, and the number you approve is the number you pay.</p></div></div>
+      <div class="reason reveal" data-cursor="grow"><div class="ic"><svg><use href="#i-shield"/></svg></div><div><h3>Setup through recovery</h3><p>Installation, daily support, troubleshooting, and disaster recovery under one roof, so nothing falls between two vendors.</p></div></div>
+      <div class="reason reveal" data-d="1" data-cursor="grow"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h3>Here for the long run</h3><p>We have kept the lights on since 2000. The relationship you start today is with a firm that plans to answer the phone in another decade.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- How We Compare (interactive toggle table) -->
+<section class="section compare" id="compare">
+  <div class="wrap">
+    <div class="compare-head">
+      <div class="lead-in reveal">
+        <span class="eyebrow"><span class="idx">06</span> How we compare</span>
+        <h2 style="margin-top:16px">The difference is who we answer to</h2>
+        <p style="margin-top:16px">Most IT companies resell a vendor's products and earn on what they sell you. We do not. Toggle a column to see how that changes the day-to-day.</p>
+      </div>
+      <div class="compare-toggle reveal" data-d="1" role="tablist" aria-label="Compare providers">
+        <button class="ct-btn active" role="tab" aria-selected="true" data-col="dcg">DCG</button>
+        <button class="ct-btn" role="tab" aria-selected="false" data-col="msp">Typical vendor-tied IT</button>
+        <span class="ct-thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="compare-table reveal" data-d="1" data-active="dcg">
+      <div class="ct-row ct-labels" aria-hidden="true">
+        <div class="ct-cell ct-feature"></div>
+        <div class="ct-cell ct-dcg">DCG</div>
+        <div class="ct-cell ct-msp">Typical vendor-tied IT</div>
+      </div>
+      <div class="ct-row reveal">
+        <div class="ct-cell ct-feature">Whose interest comes first</div>
+        <div class="ct-cell ct-dcg"><span class="ct-mark yes"></span>Yours. We sell no products, so advice is the whole job.</div>
+        <div class="ct-cell ct-msp"><span class="ct-mark no"></span>The vendor's. Recommendations follow what they resell.</div>
+      </div>
+      <div class="ct-row reveal">
+        <div class="ct-cell ct-feature">Pricing transparency</div>
+        <div class="ct-cell ct-dcg"><span class="ct-mark yes"></span>Cost agreed up front. The number you approve is what you pay.</div>
+        <div class="ct-cell ct-msp"><span class="ct-mark no"></span>Bundled licensing and markups that are hard to unpick.</div>
+      </div>
+      <div class="ct-row reveal">
+        <div class="ct-cell ct-feature">Who answers when it breaks</div>
+        <div class="ct-cell ct-dcg"><span class="ct-mark yes"></span>The person who built your setup, on a direct line.</div>
+        <div class="ct-cell ct-msp"><span class="ct-mark no"></span>A ticket queue and a tier-one script.</div>
+      </div>
+      <div class="ct-row reveal">
+        <div class="ct-cell ct-feature">Contract shape</div>
+        <div class="ct-cell ct-dcg"><span class="ct-mark yes"></span>Work scoped to what you need, with room to stop.</div>
+        <div class="ct-cell ct-msp"><span class="ct-mark no"></span>Long lock-ins sized to the seat count, not the need.</div>
+      </div>
+      <div class="ct-row reveal">
+        <div class="ct-cell ct-feature">What happens to what already works</div>
+        <div class="ct-cell ct-dcg"><span class="ct-mark yes"></span>We keep it if it serves you. Change has to earn its place.</div>
+        <div class="ct-cell ct-msp"><span class="ct-mark no"></span>Rip-and-replace, because replacement is the revenue.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials (drag/scroll carousel) -->
+<section class="section testimonials" id="clients">
+  <div class="wrap">
+    <div class="tst-head">
+      <div class="lead-in reveal">
+        <span class="eyebrow" style="color:var(--sky-soft)"><span class="idx" style="color:var(--sky)">07</span> Client trust</span>
+        <h2 style="margin-top:16px;color:#fff">The people who stayed</h2>
+        <p style="margin-top:16px;color:rgba(255,255,255,.72)">Placeholder quotes for review, written to sound like the clients a firm like this actually keeps. Swap in real names and words when you have them.</p>
+      </div>
+      <div class="tst-nav reveal" data-d="1">
+        <button class="tst-arrow" data-dir="prev" aria-label="Previous testimonial"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+        <button class="tst-arrow" data-dir="next" aria-label="Next testimonial"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="tst-track-wrap reveal" data-d="1">
+    <div class="tst-track" id="tstTrack">
+      <figure class="tst-card">
+        <div class="tst-quote-mark" aria-hidden="true">&#8220;</div>
+        <blockquote>When our point-of-sale went down on a Saturday, they had us taking cards again in under an hour. The last company would have opened a ticket and called Monday.</blockquote>
+        <figcaption>
+          <span class="tst-avatar" aria-hidden="true">RM</span>
+          <span class="tst-meta"><span class="tst-name">R. Marano</span><span class="tst-role">Owner, neighborhood retail shop</span></span>
+        </figcaption>
+      </figure>
+      <figure class="tst-card">
+        <div class="tst-quote-mark" aria-hidden="true">&#8220;</div>
+        <blockquote>They moved our patient records to a compliant setup without a single day of downtime. Front desk barely noticed, which is exactly what I wanted.</blockquote>
+        <figcaption>
+          <span class="tst-avatar" aria-hidden="true">DP</span>
+          <span class="tst-meta"><span class="tst-name">Dr. A. Patel</span><span class="tst-role">Practice manager, medical office</span></span>
+        </figcaption>
+      </figure>
+      <figure class="tst-card">
+        <div class="tst-quote-mark" aria-hidden="true">&#8220;</div>
+        <blockquote>What sold me was being told I did not need half of what another vendor quoted. Ten years later I still call the same person, and he still picks up.</blockquote>
+        <figcaption>
+          <span class="tst-avatar" aria-hidden="true">SB</span>
+          <span class="tst-meta"><span class="tst-name">S. Brennan</span><span class="tst-role">Partner, small law firm</span></span>
+        </figcaption>
+      </figure>
+      <figure class="tst-card">
+        <div class="tst-quote-mark" aria-hidden="true">&#8220;</div>
+        <blockquote>I run crews from a truck, not a desk. They set up phones and email that just work from the field, and they explain things without making me feel dumb.</blockquote>
+        <figcaption>
+          <span class="tst-avatar" aria-hidden="true">TK</span>
+          <span class="tst-meta"><span class="tst-name">T. Kowalski</span><span class="tst-role">Owner, contracting business</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap"><div class="tst-dots" id="tstDots" role="tablist" aria-label="Choose testimonial"></div></div>
+</section>
+
+<!-- Team / Leadership (placeholder profiles, hover reveal) -->
+<section class="section team" id="team">
+  <div class="wrap">
+    <div class="lead-in reveal" style="margin-bottom:52px">
+      <span class="eyebrow"><span class="idx">08</span> The people</span>
+      <h2 style="margin-top:16px">You will know who you are calling</h2>
+      <p style="margin-top:16px">Names and bios below are placeholders for review. The point they make is real: at DCG you work with the same small team, not a rotating cast of technicians.</p>
+    </div>
+    <div class="team-grid">
+      <article class="team-card reveal" data-cursor="grow">
+        <div class="team-photo" aria-hidden="true"><span class="team-mono">JD</span></div>
+        <div class="team-info">
+          <h3>J. Dioguardi</h3>
+          <span class="team-role">Founder &amp; principal advisor</span>
+          <p>Started the firm in 2000 and still takes the first call on most engagements. Believes the right answer is usually the simplest one a client can run without him in the room.</p>
+        </div>
+      </article>
+      <article class="team-card reveal" data-d="1" data-cursor="grow">
+        <div class="team-photo" aria-hidden="true"><span class="team-mono">MR</span></div>
+        <div class="team-info">
+          <h3>M. Rivera</h3>
+          <span class="team-role">Systems &amp; infrastructure lead</span>
+          <p>Handles the builds and migrations, the quiet work that clients only notice when it is done badly somewhere else. Documents everything so nothing lives in one person's head.</p>
+        </div>
+      </article>
+      <article class="team-card reveal" data-d="2" data-cursor="grow">
+        <div class="team-photo" aria-hidden="true"><span class="team-mono">CL</span></div>
+        <div class="team-info">
+          <h3>C. Lang</h3>
+          <span class="team-role">Client support &amp; recovery</span>
+          <p>The voice on the other end when something breaks. Treats a down system like the emergency it is for the owner, and explains the fix in words a non-technical client can follow.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="idx">09</span> Before you call</span>
+        <h2 style="margin-top:16px">Straight answers</h2>
+        <p style="margin-top:16px">The questions we hear most from business owners weighing a switch.</p>
+      </div>
+      <div class="faq-list reveal" data-d="1">
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">Do you lock us into specific vendors or products?<span class="pm"></span></button><div class="faq-a"><p>No. We are independent and take no commissions, so we recommend what fits your business. If your current setup is fine, we will tell you that too.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">We are a small shop. Are we too small to work with you?<span class="pm"></span></button><div class="faq-a"><p>Small businesses are who we built the firm for. Much of our work is with local companies that depend on their systems but have no in-house IT team.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What happens when something breaks after hours?<span class="pm"></span></button><div class="faq-a"><p>You reach someone who already knows your environment. Recovery is handled by the same people who set the system up, so there is no learning curve mid-crisis.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">How do you charge?<span class="pm"></span></button><div class="faq-a"><p>We scope the work, give you the cost up front, and get your approval before starting. Ongoing support can be arranged as a plan or as needed.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">Can you work with the systems we already have?<span class="pm"></span></button><div class="faq-a"><p>Usually, yes. We work across Microsoft 365, Google Workspace, Exchange, and most common business platforms, and we would rather improve what works than replace it for the sake of it.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta" id="contact">
+  <div class="cta-aurora" aria-hidden="true"></div>
+  <div class="cta-grid-lines" aria-hidden="true"></div>
+  <canvas class="cta-canvas" id="ctaCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;color:var(--sky-soft)"><span class="idx" style="color:var(--sky)">10</span> Let us take a look</span>
+    <h2>Tell us what is not working.</h2>
+    <p>Book a consultation and we will give you a straight read on your setup: what to fix first, what can wait, and what it costs. No obligation, no pitch.</p>
+    <div class="cta-actions">
+      <a href="tel:+15165551234" class="btn solid-light" data-magnetic data-cursor="grow"><svg><use href="#i-phone"/></svg> Call (516) 555-1234</a>
+      <a href="https://dioguardi.net/contact_us/" class="btn on-dark" data-cursor="grow">Send a message <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand"><img src="assets/img/dcg-logo.png" alt="DCG seal"><span class="name">Dioguardi<small>Consultation Group</small></span></a>
+        <p>Independent IT advisory for small businesses since 2000. Vendor-neutral advice, fair pricing, from setup through recovery.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#results">Results</a></li><li><a href="#clients">Clients</a></li><li><a href="#team">Team</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Hosting &amp; email</a></li><li><a href="#services">Data protection</a></li><li><a href="#services">Managed &amp; cloud</a></li><li><a href="#services">VoIP &amp; support</a></li></ul></div>
+      <div><h4>Contact</h4><address>338 Jericho Tpke #266<br>Syosset, NY 11791<br><br><a href="tel:+15165551234" class="tlink">(516) 555-1234</a></address></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr"></span> Dioguardi Consultation Group, Inc.</span>
+      <span>Syosset, New York</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Header scroll state + progress bar */
+  var header=document.getElementById('siteHeader'), bar=document.getElementById('scrollProgress');
+  function onScroll(){
+    var y=window.scrollY;
+    header.classList.toggle('scrolled', y>40);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar) bar.style.width=(h>0?(y/h)*100:0)+'%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Mobile menu */
+  var t=document.getElementById('menuToggle'), n=document.getElementById('mainNav');
+  t.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    t.setAttribute('aria-expanded',open);
+    t.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded',false);});});
+
+  /* Reveal on scroll */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+
+  /* Animated counters. Two markup styles are supported:
+     - legacy: number in childNodes[0], a nested <span> holds a static suffix
+     - rich:   data-prefix / data-suffix / data-decimals on the element itself */
+  function fmt(n,dec){ return dec>0 ? n.toFixed(dec) : String(Math.floor(n)); }
+  function finalText(el,target,dec){
+    var pre=el.getAttribute('data-prefix')||'', suf=el.getAttribute('data-suffix');
+    if(suf===null){ el.childNodes[0].nodeValue=fmt(target,dec); return; } /* legacy: keep nested span */
+    el.textContent=pre+fmt(target,dec)+suf;
+  }
+  function runCount(el){
+    var dec=parseInt(el.getAttribute('data-decimals')||'0',10);
+    var target=parseFloat(el.getAttribute('data-count'));
+    var pre=el.getAttribute('data-prefix')||'', suf=el.getAttribute('data-suffix');
+    var rich=(suf!==null), start=null, dur=1500;
+    function tick(ts){ if(!start)start=ts; var p=Math.min((ts-start)/dur,1);
+      var eased=(1-Math.pow(1-p,3)), val=eased*target;
+      if(rich) el.textContent=pre+fmt(val,dec)+suf;
+      else el.childNodes[0].nodeValue=fmt(val,dec);
+      if(p<1) requestAnimationFrame(tick); else finalText(el,target,dec); }
+    requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      var dec=parseInt(e.target.getAttribute('data-decimals')||'0',10);
+      var tgt=parseFloat(e.target.getAttribute('data-count'));
+      if(!reduce) runCount(e.target); else finalText(e.target,tgt,dec);
+      cio.unobserve(e.target);}});},{threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement, a=item.querySelector('.faq-a'), open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open);
+      a.style.maxHeight=open?a.scrollHeight+'px':0;
+    });
+  });
+
+  /* Approach step accordion */
+  document.querySelectorAll('.step-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var step=btn.parentElement, panel=step.querySelector('.step-detail'), open=step.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open);
+      panel.style.maxHeight=open?panel.scrollHeight+'px':0;
+    });
+  });
+
+  /* Compare toggle: drives the highlighted column on desktop and the shown
+     column on mobile (mobile column visibility is handled in CSS via data-active). */
+  (function(){
+    var wrap=document.querySelector('.compare-toggle'); if(!wrap) return;
+    var table=document.querySelector('.compare-table'), thumb=wrap.querySelector('.ct-thumb');
+    var btns=wrap.querySelectorAll('.ct-btn');
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        btns.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
+        b.classList.add('active'); b.setAttribute('aria-selected','true');
+        var col=b.getAttribute('data-col');
+        table.setAttribute('data-active',col);
+        thumb.classList.toggle('to-msp',col==='msp');
+      });
+    });
+  })();
+
+  /* Testimonials carousel: arrows, dots, drag-to-scroll, snap */
+  (function(){
+    var track=document.getElementById('tstTrack'); if(!track) return;
+    var cards=track.querySelectorAll('.tst-card');
+    var dotsWrap=document.getElementById('tstDots');
+    var prev=document.querySelector('.tst-arrow[data-dir="prev"]');
+    var next=document.querySelector('.tst-arrow[data-dir="next"]');
+    function step(){ return cards.length>1 ? cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left : track.clientWidth; }
+    function current(){ return Math.round(track.scrollLeft/step()); }
+    // dots
+    cards.forEach(function(c,i){
+      var d=document.createElement('button'); d.className='tst-dot'+(i===0?' active':'');
+      d.setAttribute('role','tab'); d.setAttribute('aria-label','Testimonial '+(i+1));
+      d.addEventListener('click',function(){ track.scrollTo({left:i*step(),behavior:'smooth'}); });
+      dotsWrap.appendChild(d);
+    });
+    var dots=dotsWrap.querySelectorAll('.tst-dot');
+    function sync(){
+      var i=current();
+      dots.forEach(function(d,di){d.classList.toggle('active',di===i);});
+      if(prev) prev.disabled=track.scrollLeft<4;
+      if(next) next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-4;
+    }
+    track.addEventListener('scroll',function(){window.requestAnimationFrame(sync);},{passive:true});
+    if(next) next.addEventListener('click',function(){ track.scrollBy({left:step(),behavior:'smooth'}); });
+    if(prev) prev.addEventListener('click',function(){ track.scrollBy({left:-step(),behavior:'smooth'}); });
+    // drag to scroll (pointer events, so it works on mouse + touch trackpads)
+    var down=false,sx=0,sl=0,moved=false;
+    track.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sl=track.scrollLeft;track.classList.add('dragging');});
+    window.addEventListener('pointermove',function(e){ if(!down)return; var dx=e.clientX-sx; if(Math.abs(dx)>4)moved=true; track.scrollLeft=sl-dx; });
+    window.addEventListener('pointerup',function(){ if(!down)return; down=false; track.classList.remove('dragging');
+      var s=step(); track.scrollTo({left:Math.round(track.scrollLeft/s)*s,behavior:'smooth'}); });
+    // don't let a drag trigger a click on the card
+    track.addEventListener('click',function(e){ if(moved){e.preventDefault();e.stopPropagation();} },true);
+    sync();
+  })();
+
+  /* Year */
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  if(reduce) return; /* everything below is motion; skip when reduced */
+
+  /* Custom cursor with lerp easing */
+  var cursor=document.getElementById('cursor'), dot=document.getElementById('cursorDot');
+  var mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine){
+    window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+(mx-3)+'px,'+(my-3)+'px)';});
+    (function loop(){ cx+=(mx-cx)*.16; cy+=(my-cy)*.16; cursor.style.transform='translate('+(cx-19)+'px,'+(cy-19)+'px)'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('[data-cursor="grow"]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cursor.classList.add('grow');});
+      el.addEventListener('mouseleave',function(){cursor.classList.remove('grow');});
+    });
+  }
+
+  /* Magnetic buttons */
+  if(fine){
+    document.querySelectorAll('[data-magnetic]').forEach(function(el){
+      var strength=22;
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        var x=(e.clientX-(r.left+r.width/2))/(r.width/2)*strength;
+        var y=(e.clientY-(r.top+r.height/2))/(r.height/2)*strength;
+        el.style.transform='translate('+x+'px,'+y+'px)';
+      });
+      el.addEventListener('mouseleave',function(){el.style.transform='';});
+    });
+  }
+
+})();
+
+/* Generative network background for hero + CTA. Runs at module scope so it can
+   draw a single static frame under reduced-motion instead of being skipped. */
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function network(canvas, opts){
+    if(!canvas || !canvas.getContext) return;
+    var ctx=canvas.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2);
+    var nodes=[], w=0, h=0, raf=0, mouse={x:-9999,y:-9999};
+    var color=opts.color, link=opts.link, count=opts.count, maxDist=opts.dist, speed=opts.speed;
+
+    function size(){
+      var r=canvas.getBoundingClientRect(); w=r.width; h=r.height;
+      canvas.width=w*dpr; canvas.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function seed(){
+      nodes=[]; var n=Math.round(count*Math.min(1,(w*h)/(1280*720)));
+      n=Math.max(opts.min||18,n);
+      for(var i=0;i<n;i++){
+        nodes.push({x:Math.random()*w,y:Math.random()*h,
+          vx:(Math.random()-.5)*speed,vy:(Math.random()-.5)*speed,r:Math.random()*1.6+.6});
+      }
+    }
+    function frame(animate){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<nodes.length;i++){
+        var a=nodes[i];
+        if(animate){ a.x+=a.vx; a.y+=a.vy;
+          if(a.x<0||a.x>w)a.vx*=-1; if(a.y<0||a.y>h)a.vy*=-1;
+          var mdx=a.x-mouse.x, mdy=a.y-mouse.y, md=Math.hypot(mdx,mdy);
+          if(md<120){ a.x+=mdx/md*0.6; a.y+=mdy/md*0.6; }
+        }
+        for(var j=i+1;j<nodes.length;j++){
+          var b=nodes[j], dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+          if(d<maxDist){
+            ctx.globalAlpha=(1-d/maxDist)*link;
+            ctx.strokeStyle=color; ctx.lineWidth=1;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha=1;
+      for(var k=0;k<nodes.length;k++){
+        var p=nodes[k];
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=color; ctx.globalAlpha=.7; ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
+    function loop(){ frame(true); raf=requestAnimationFrame(loop); }
+
+    size(); seed();
+    if(reduce){ frame(false); }
+    else{
+      loop();
+      var host=opts.mouseTarget||canvas;
+      host.addEventListener('mousemove',function(e){var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;},{passive:true});
+      host.addEventListener('mouseleave',function(){mouse.x=-9999;mouse.y=-9999;});
+    }
+    var rt; window.addEventListener('resize',function(){
+      clearTimeout(rt); rt=setTimeout(function(){ size(); seed(); if(reduce) frame(false); },200);
+    },{passive:true});
+  }
+
+  var cta=document.getElementById('ctaCanvas');
+  if(cta) network(cta,{color:'#9cc0e6',link:.45,count:60,dist:140,speed:.28,min:18,mouseTarget:cta.parentElement});
+})();
+</script>
+</body>
+</html>
